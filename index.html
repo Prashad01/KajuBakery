@@ -17,358 +17,125 @@
   --text:   #1e0e06;
 }
 
-body {
-  font-family: 'Lato', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-}
-
+body { font-family: 'Lato', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
 .app { max-width: 540px; margin: 0 auto; padding-bottom: 90px; }
 
 /* Header */
 .header {
-  background: var(--red);
-  padding: 14px 18px;
+  background: var(--red); padding: 14px 18px;
   display: flex; justify-content: space-between; align-items: center;
   position: sticky; top: 0; z-index: 200;
 }
-.header-brand {
-  font-family: 'Dancing Script', cursive;
-  font-size: 24px; font-weight: 700; color: #fff;
-}
-.header-sub {
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 9px; letter-spacing: 2px;
-  text-transform: uppercase; color: rgba(255,255,255,0.6);
-  margin-top: 2px;
-}
-.header-right {
-  font-size: 10px; color: rgba(255,255,255,0.55);
-  text-align: right; line-height: 1.6;
-}
+.header-brand { font-family: 'Dancing Script', cursive; font-size: 24px; font-weight: 700; color: #fff; }
+.header-sub { font-family: 'Archivo Black', sans-serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 2px; }
+.header-right { font-size: 10px; color: rgba(255,255,255,0.55); text-align: right; line-height: 1.6; }
 
 /* Cards */
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  margin: 14px 16px;
-  padding: 16px;
-  box-shadow: 0 2px 16px rgba(139,37,0,0.07);
-}
-.card-title {
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 9.5px; letter-spacing: 2px;
-  text-transform: uppercase; color: var(--red);
-  margin-bottom: 14px;
-  display: flex; align-items: center; gap: 8px;
-}
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin: 14px 16px; padding: 16px; box-shadow: 0 2px 16px rgba(139,37,0,0.07); }
+.card-title { font-family: 'Archivo Black', sans-serif; font-size: 9.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
 .card-title::after { content:''; flex:1; height:1px; background:var(--border); }
 
 /* Fields */
 .field { margin-bottom: 12px; }
 .field:last-child { margin-bottom: 0; }
-.field-label {
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 10px; letter-spacing: 1px;
-  text-transform: uppercase; color: var(--muted);
-  margin-bottom: 5px; display: block;
-}
-.field input {
-  width: 100%;
-  background: #faf5fd;
-  border: 1.5px solid var(--border);
-  border-radius: 8px;
-  padding: 11px 13px;
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 14px; color: var(--text);
-  transition: border-color 0.15s, box-shadow 0.15s;
-  -webkit-appearance: none;
-}
-.field input:focus {
-  outline: none;
-  border-color: var(--red);
-  box-shadow: 0 0 0 3px rgba(139,37,0,0.09);
-  background: #fff;
-}
+.field-label { font-family: 'Archivo Black', sans-serif; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; display: block; }
+.field input { width: 100%; background: #faf5fd; border: 1.5px solid var(--border); border-radius: 8px; padding: 11px 13px; font-family: 'Archivo Black', sans-serif; font-size: 14px; color: var(--text); transition: border-color 0.15s, box-shadow 0.15s; -webkit-appearance: none; }
+.field input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(139,37,0,0.09); background: #fff; }
 .field input::placeholder { color: #c5ad9e; font-size: 12px; }
 .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
-.today-btn {
-  background: transparent;
-  border: 1.5px solid var(--border);
-  border-radius: 7px;
-  padding: 7px 13px;
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 10px; letter-spacing: 0.5px;
-  color: var(--muted); cursor: pointer;
-  margin-top: 6px;
-  transition: border-color 0.15s, color 0.15s;
-}
+.today-btn { background: transparent; border: 1.5px solid var(--border); border-radius: 7px; padding: 7px 13px; font-family: 'Archivo Black', sans-serif; font-size: 10px; letter-spacing: 0.5px; color: var(--muted); cursor: pointer; margin-top: 6px; transition: border-color 0.15s, color 0.15s; }
 .today-btn:hover { border-color: var(--red); color: var(--red); }
 
-/* ── Font size slider ── */
-.slider-row {
-  display: flex; align-items: center; gap: 12px; margin-top: 8px;
-}
-.slider-row input[type="range"] {
-  flex: 1;
-  -webkit-appearance: none;
-  height: 4px;
-  border-radius: 2px;
-  /* initial fill set by JS on load */
-  outline: none;
-  cursor: pointer;
-}
-.slider-row input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 20px; height: 20px;
-  border-radius: 50%;
-  background: var(--red);
-  box-shadow: 0 1px 4px rgba(139,37,0,0.35);
-  cursor: pointer;
-  transition: transform 0.1s;
-}
-.slider-row input[type="range"]::-webkit-slider-thumb:active {
-  transform: scale(1.2);
-}
-.slider-row input[type="range"]::-moz-range-thumb {
-  width: 20px; height: 20px;
-  border-radius: 50%;
-  background: var(--red);
-  border: none;
-  cursor: pointer;
-}
-.slider-value {
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 13px; color: var(--red);
-  min-width: 34px; text-align: right;
-}
+/* Slider */
+.slider-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.slider-row input[type="range"] { flex: 1; -webkit-appearance: none; height: 4px; border-radius: 2px; outline: none; cursor: pointer; }
+.slider-row input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--red); box-shadow: 0 1px 4px rgba(139,37,0,0.35); cursor: pointer; transition: transform 0.1s; }
+.slider-row input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.2); }
+.slider-row input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--red); border: none; cursor: pointer; }
+.slider-value { font-family: 'Archivo Black', sans-serif; font-size: 13px; color: var(--red); min-width: 34px; text-align: right; }
+
+/* Layout selector */
+.layout-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 4px; }
+.layout-option { border: 2px solid var(--border); border-radius: 10px; padding: 12px 10px; cursor: pointer; text-align: center; transition: border-color 0.15s, background 0.15s; background: #faf5fd; }
+.layout-option:hover { border-color: var(--red); }
+.layout-option.active { border-color: var(--red); background: #fdf3ee; }
+.layout-option-icon { font-size: 22px; margin-bottom: 6px; line-height: 1; }
+.layout-option-title { font-family: 'Archivo Black', sans-serif; font-size: 11px; letter-spacing: 0.5px; color: var(--text); margin-bottom: 3px; }
+.layout-option-desc { font-size: 10px; color: var(--muted); line-height: 1.4; }
 
 /* Stepper */
-.stepper {
-  display: flex; align-items: center;
-  justify-content: center; gap: 24px; padding: 20px 20;
-}
-.step-btn {
-  width: 46px; height: 46px; border-radius: 50%;
-  background: var(--red); color: #fff; border: none;
-  font-size: 26px; line-height: 1;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; transition: transform 0.1s;
-}
+.stepper { display: flex; align-items: center; justify-content: center; gap: 24px; padding: 20px; }
+.step-btn { width: 46px; height: 46px; border-radius: 50%; background: var(--red); color: #fff; border: none; font-size: 26px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.1s; }
 .step-btn:active { transform: scale(0.92); }
-.step-count {
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 40px; color: var(--red);
-  min-width: 60px; text-align: center;
-}
-.step-sublabel {
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 9px; letter-spacing: 2px;
-  text-transform: uppercase; color: var(--muted);
-  text-align: center; margin-top: 3px;
-}
-.layout-note {
-  margin-top: 10px;
-  background: #fdf3ee; border: 1px solid #f0ddd3;
-  border-radius: 8px; padding: 9px 13px;
-  font-size: 12px; color: var(--muted);
-  display: flex; align-items: center; gap: 8px;
-}
+.step-count { font-family: 'Archivo Black', sans-serif; font-size: 40px; color: var(--red); min-width: 60px; text-align: center; }
+.step-sublabel { font-family: 'Archivo Black', sans-serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); text-align: center; margin-top: 3px; }
+.layout-note { margin-top: 10px; background: #fdf3ee; border: 1px solid #f0ddd3; border-radius: 8px; padding: 9px 13px; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
 .layout-dot { width:7px; height:7px; border-radius:50%; background:var(--red); flex-shrink:0; }
 
-.ticket-wrapper {
-  position: relative;
-  width: 500px;
-  height: 250px;
-  flex-shrink: 0;
-}
-.ticket-wrapper img.ticket-bg {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  display: block;
-  user-select: none; pointer-events: none;
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
-}
+/* Ticket wrapper */
+.ticket-wrapper { position: relative; width: 500px; height: 250px; flex-shrink: 0; }
+.ticket-wrapper img.ticket-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; }
 
-/* Base overlay style */
-.ov {
-  position: absolute;
-  font-family: 'Archivo Black', sans-serif;
-  white-space: nowrap;
-  line-height: 1;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
+/* Overlays */
+.ov { position: absolute; font-family: 'Archivo Black', sans-serif; white-space: nowrap; line-height: 1; transform: translate(-50%, -50%); pointer-events: none; }
+.ov-product { left: 24%; top: 50%; color: var(--red); letter-spacing: 0.8px; text-transform: uppercase; max-width: 38%; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.ov-price   { left: 57.0%; top: 50.3%; color: #ffffff; font-size: 26px; text-shadow: 0 1px 4px rgba(0,0,0,0.45); }
+.ov-year    { left: 81.6%; top: 30.5%; color: #ffffff; font-size: 9px; transform: rotate(-90deg); }
+.ov-month   { left: 81.6%; top: 49.5%; color: #ffffff; font-size: 9px; transform: rotate(-90deg); }
+.ov-date    { left: 81.6%; top: 67.8%; color: #ffffff; font-size: 9px; transform: rotate(-90deg); }
+.ov-duration{ left: 87.1%; top: 44.4%; color: #99341b; font-size: 9px; transform: rotate(-90deg); }
 
-/* Product name — font-size is always set inline by JS, never by CSS */
-.ov-product {
-  left: 24%;
-  top: 50%;
-  color: var(--red);
-  /* NO font-size here — JS sets it inline so print inherits the same value */
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  max-width: 38%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-align: left;
-}
-
-/* Price */
-.ov-price {
-  left: 57.0%;
-  top: 50.3%;
-  color: #ffffff;
-  font-size: 26px;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.45);
-}
-
-/* Year pill */
-.ov-year {
-  left: 81.6%;
-  top: 30.5%;
-  color: #ffffff;
-  font-size: 9px;
-  transform: rotate(-90deg);
-}
-
-/* Month pill */
-.ov-month {
-  left: 81.6%;
-  top: 49.5%;
-  color: #ffffff;
-  font-size: 9px;
-  transform: rotate(-90deg);
-}
-
-/* Date pill */
-.ov-date {
-  left: 81.6%;
-  top: 67.8%;
-  color: #ffffff;
-  font-size: 9px;
-  transform: rotate(-90deg);
-}
-
-/* Duration */
-.ov-duration {
-  left: 87.1%;
-  top: 44.4%;
-  color: #99341b;
-  font-size: 9px;
-  transform: rotate(-90deg);
-}
-
-/* Preview container */
-.preview-area {
-  background: #e8ddd5;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px 8px;
-  display: flex; justify-content: center; align-items: center;
-  overflow-x: auto;
-  min-height: 200px;
-}
+/* Preview */
+.preview-area { background: #e8ddd5; border: 1px solid var(--border); border-radius: 10px; padding: 16px 8px; display: flex; justify-content: center; align-items: center; overflow-x: auto; min-height: 200px; }
 
 /* Footer */
-.footer-bar {
-  position: fixed; bottom: 0; left: 0; right: 0;
-  background: var(--red);
-  padding: 12px 16px;
-  display: flex; gap: 10px; justify-content: center;
-  z-index: 200;
-}
-.btn-print {
-  flex: 1; max-width: 380px;
-  background: #fff; color: var(--red);
-  border: none; border-radius: 10px;
-  padding: 14px;
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 14px; letter-spacing: 0.5px;
-  cursor: pointer; transition: transform 0.1s;
-}
+.footer-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--red); padding: 12px 16px; display: flex; gap: 10px; justify-content: center; z-index: 200; }
+.btn-print { flex: 1; max-width: 380px; background: #fff; color: var(--red); border: none; border-radius: 10px; padding: 14px; font-family: 'Archivo Black', sans-serif; font-size: 14px; letter-spacing: 0.5px; cursor: pointer; transition: transform 0.1s; }
 .btn-print:active { transform: scale(0.98); }
-.btn-clear {
-  background: rgba(255,255,255,0.15);
-  color: #fff;
-  border: 1.5px solid rgba(255,255,255,0.35);
-  border-radius: 10px; padding: 14px 18px;
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 13px; cursor: pointer;
-  transition: background 0.15s;
-}
+.btn-clear { background: rgba(255,255,255,0.15); color: #fff; border: 1.5px solid rgba(255,255,255,0.35); border-radius: 10px; padding: 14px 18px; font-family: 'Archivo Black', sans-serif; font-size: 13px; cursor: pointer; transition: background 0.15s; }
 .btn-clear:hover { background: rgba(255,255,255,0.25); }
 
-/* ─────────────────────────────────────────
-   PRINT STYLES
-   A4 = 210mm. Margins 8mm → usable 194mm.
-   2 tickets per row: 95mm × 47.5mm each.
-   12 tickets per A4 sheet max.
-
-   NOTE: .ov-product font-size is intentionally
-   NOT set here. It is set inline by JS using a
-   scaled value so it always matches the slider.
-───────────────────────────────────────── */
-@media screen {
-  .print-sheet { display: none; }
-}
+/* ══════════════════════════════════════════
+   PRINT
+   Standard : 2 cols × 6 rows = 12/A4  — 95mm × 47.5mm
+   Compact  : 3 cols × 5 rows = 15/A4  — 62mm × 35mm
+   .ov-product font-size always set inline by JS (scaled per layout).
+══════════════════════════════════════════ */
+@media screen { .print-sheet { display: none; } }
 
 @media print {
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  html, body {
-    margin: 0 !important; padding: 0 !important;
-    background: #fff !important;
-    width: 210mm;
-  }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; width: 210mm; }
   .no-print { display: none !important; }
 
-  .print-sheet {
-    display: block !important;
-    width: 210mm;
-    padding: 8mm;
-  }
-  .print-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4mm;
-    align-content: flex-start;
-    justify-content: flex-start;
-  }
+  .print-sheet { display: block !important; width: 210mm; padding: 8mm; }
+  .print-grid  { display: flex; flex-wrap: wrap; gap: 4mm; align-content: flex-start; justify-content: flex-start; }
 
-  .print-ticket-wrap {
-    width: 95mm;
-    height: 47.5mm;
-    position: relative;
-    overflow: hidden;
-    page-break-inside: avoid;
-    flex-shrink: 0;
-  }
-  .print-ticket-wrap img.ticket-bg {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    display: block;
-  }
+  .print-ticket-wrap { position: relative; overflow: hidden; page-break-inside: avoid; flex-shrink: 0; }
+  .print-ticket-wrap img.ticket-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-  /* Fixed overlay font sizes for print */
-  /* ov-product is intentionally excluded — set inline by JS */
-  /* .print-ticket-wrap .ov-price    { font-size: 5.2mm; } */
-  .print-ticket-wrap .ov-year     { font-size: 2.4mm; }
-  .print-ticket-wrap .ov-month    { font-size: 2.4mm; }
-  .print-ticket-wrap .ov-date     { font-size: 2.4mm; }
-  .print-ticket-wrap .ov-duration { font-size: 2.4mm; }
+  /* Standard: 95 × 47.5 mm */
+  .layout-standard .print-ticket-wrap              { width: 95mm; height: 47.5mm; }
+  .layout-standard .print-ticket-wrap .ov-year     { font-size: 2.4mm; }
+  .layout-standard .print-ticket-wrap .ov-month    { font-size: 2.4mm; }
+  .layout-standard .print-ticket-wrap .ov-date     { font-size: 2.4mm; }
+  .layout-standard .print-ticket-wrap .ov-duration { font-size: 2.4mm; }
+  /* ov-price & ov-product set inline by JS for standard */
+
+  /* Compact: 62 × 35 mm */
+  .layout-compact .print-ticket-wrap              { width: 62mm; height: 35mm; }
+  .layout-compact .print-ticket-wrap .ov-year     { font-size: 1.8mm; }
+  .layout-compact .print-ticket-wrap .ov-month    { font-size: 1.8mm; }
+  .layout-compact .print-ticket-wrap .ov-date     { font-size: 1.8mm; }
+  .layout-compact .print-ticket-wrap .ov-duration { font-size: 1.8mm; }
+  .layout-compact .print-ticket-wrap .ov-price    { font-size: 4.5mm; }
+  /* ov-product set inline by JS for compact */
 }
 </style>
 </head>
 <body>
 
-<!-- ══════════════ SCREEN UI ══════════════ -->
 <div class="app no-print">
 
   <div class="header">
@@ -400,29 +167,20 @@ body {
     <div class="card-title">Product Details</div>
     <div class="field">
       <label class="field-label">Product Name</label>
-      <input type="text" id="f-product"
-             placeholder="e.g. Bread, Biscuit…"
-             oninput="liveUpdate()">
+      <input type="text" id="f-product" placeholder="e.g. Bread, Biscuit, Ladoo…" oninput="liveUpdate()">
     </div>
-
-    <!-- Font size slider -->
     <div class="field">
       <label class="field-label">Product Font Size</label>
       <div class="slider-row">
         <span style="font-family:'Lato',sans-serif;font-size:11px;color:var(--muted);white-space:nowrap">A</span>
-        <input type="range" id="font-slider"
-               min="10" max="50" value="35" step="1"
-               oninput="onSliderChange(this)">
+        <input type="range" id="font-slider" min="10" max="50" value="35" step="1" oninput="onSliderChange(this)">
         <span style="font-family:'Lato',sans-serif;font-size:16px;color:var(--muted);white-space:nowrap">A</span>
         <span class="slider-value" id="slider-val">35px</span>
       </div>
     </div>
-
     <div class="field">
       <label class="field-label">Price (₹)</label>
-      <input type="number" id="f-price"
-             placeholder="e.g. ₹"
-             oninput="liveUpdate()">
+      <input type="number" id="f-price" placeholder="e.g. ₹" oninput="liveUpdate()">
     </div>
   </div>
 
@@ -432,64 +190,68 @@ body {
     <div class="row3">
       <div class="field">
         <label class="field-label">Date</label>
-        <input type="number" id="f-day"
-               placeholder="DD" min="1" max="31"
-               oninput="liveUpdate()">
+        <input type="number" id="f-day" placeholder="DD" min="1" max="31" oninput="liveUpdate()">
       </div>
       <div class="field">
         <label class="field-label">Month</label>
-        <input type="number" id="f-month"
-               placeholder="MM" min="1" max="12"
-               oninput="liveUpdate()">
+        <input type="number" id="f-month" placeholder="MM" min="1" max="12" oninput="liveUpdate()">
       </div>
       <div class="field">
         <label class="field-label">Year</label>
-        <input type="number" id="f-year"
-               placeholder="YY" min="24" max="99"
-               oninput="liveUpdate()">
+        <input type="number" id="f-year" placeholder="YY" min="24" max="99" oninput="liveUpdate()">
       </div>
     </div>
     <button class="today-btn" onclick="setToday()">📅 Use today's date</button>
-
     <div class="field" style="margin-top:12px">
       <label class="field-label">Expiry Days</label>
-      <input type="number" id="f-duration"
-             placeholder="e.g. 7" min="1" max="999"
-             oninput="liveUpdate()">
+      <input type="number" id="f-duration" placeholder="e.g. 7" min="1" max="999" oninput="liveUpdate()">
     </div>
   </div>
 
-  <!-- Copies -->
+  <!-- Print Layout -->
+  <div class="card">
+    <div class="card-title">Print Layout</div>
+    <div class="layout-selector">
+      <div class="layout-option" id="opt-standard" onclick="setLayout('standard')">
+        <div class="layout-option-icon">🥮</div>
+        <div class="layout-option-title">Normal</div>
+        <div class="layout-option-desc"><br/>12 tickets per A4<br/></div>
+      </div>
+      <div class="layout-option active" id="opt-compact" onclick="setLayout('compact')">
+        <div class="layout-option-icon">🤏🏻</div>
+        <div class="layout-option-title">Small Size</div>
+        <div class="layout-option-desc"><br/>21 tickets per A4<br/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Number of Tickets -->
   <div class="card">
     <div class="card-title">Number of Tickets</div>
     <div class="stepper">
       <button class="step-btn" onclick="adj(-1)">−</button>
       <div>
-        <div class="step-count" id="copies-display">1</div>
+        <div class="step-count" id="copies-display">15</div>
         <div class="step-sublabel">tickets</div>
       </div>
       <button class="step-btn" onclick="adj(1)">+</button>
     </div>
     <div class="layout-note">
       <div class="layout-dot"></div>
-      <span id="layout-note-text">
-        1 ticket — fits 12 per A4 sheet (2 per row × 6 rows)
-      </span>
+      <span id="layout-note-text"></span>
     </div>
   </div>
 
 </div><!-- /.app -->
 
-<!-- Footer -->
 <div class="footer-bar no-print">
   <button class="btn-clear" onclick="clearAll()">Clear</button>
   <button class="btn-print" onclick="doPrint()">
-    🖨&nbsp; Print <span id="footer-n">1</span> Ticket<span id="footer-s"></span> on A4
+    🖨&nbsp; Print <span id="footer-n"></span> Ticket<span id="footer-s">s</span> on A4
   </button>
 </div>
 
-<!-- ══════════════ PRINT SHEET ══════════════ -->
-<div class="print-sheet" id="print-sheet">
+<div class="print-sheet layout-compact" id="print-sheet">
   <div class="print-grid" id="print-grid"></div>
 </div>
 
@@ -498,49 +260,49 @@ const $ = id => document.getElementById(id);
 const val = id => ($( id )?.value || '').trim();
 const pad2 = n => String(n).padStart(2, '0');
 
-let copies = 1;
-
 /*
-  productFontPx — the single source of truth for the product name
-  font size on screen (500px wide preview wrapper).
-
-  When printing, the wrapper is 95mm wide. At 96 dpi, 1mm ≈ 3.7795px,
-  so 95mm ≈ 358.55px.
-  Scale factor = 358.55 / 500 = 0.7171.
-
-  The inline style on .ov-product is always set to either:
-    • screen:  productFontPx + 'px'
-    • print:   (productFontPx * PRINT_SCALE).toFixed(2) + 'px'
-
-  Because the CSS has NO font-size rule for .ov-product, the inline
-  style is never overridden by @media print, so the size is always
-  exactly what the slider says — just scaled proportionally for print.
+  Layout configs:
+    printScale = (ticket_width_mm × 3.7795px/mm) / 500px_screen
+    Standard: 95mm → 358.55px / 500 ≈ 0.7171
+    Compact:  62mm → 234.3px  / 500 ≈ 0.4686
 */
-let productFontPx = 35;
-const PRINT_SCALE  = 358.55 / 500; // ≈ 0.7171
+const LAYOUTS = {
+  standard: { cols: 2, perPage: 12, minCopies: 1,  maxCopies: 100, printScale: 358.55 / 500, printClass: 'layout-standard' },
+  compact:  { cols: 3, perPage: 21, minCopies: 1, maxCopies: 21, printScale: 234.3  / 500, printClass: 'layout-compact'  },
+};
 
-/* ── Slider ─────────────────────────────────────────────────── */
+let activeLayout  = 'compact';
+let copies        = 1;
+let productFontPx = 35;
+
+/* ── Layout switcher ── */
+function setLayout(name) {
+  activeLayout = name;
+  $('opt-standard').classList.toggle('active', name === 'standard');
+  $('opt-compact').classList.toggle('active',  name === 'compact');
+  const sheet = $('print-sheet');
+  sheet.classList.remove('layout-standard', 'layout-compact');
+  sheet.classList.add(LAYOUTS[name].printClass);
+  const cfg = LAYOUTS[name];
+  copies = Math.max(cfg.minCopies, Math.min(cfg.maxCopies, copies));
+  updateStepperUI();
+}
+
+/* ── Slider ── */
 function onSliderChange(el) {
   productFontPx = parseInt(el.value, 10);
-
-  /* Update the red-filled track behind the thumb */
   const pct = ((productFontPx - 10) / (50 - 10)) * 100;
-  el.style.background =
-    `linear-gradient(to right, var(--red) ${pct}%, var(--border) ${pct}%)`;
-
+  el.style.background = `linear-gradient(to right, var(--red) ${pct}%, var(--border) ${pct}%)`;
   $('slider-val').textContent = productFontPx + 'px';
   liveUpdate();
 }
-
-/* Initialise slider track fill to match default value (35) on page load */
 (function initSlider() {
-  const el  = $('font-slider');
+  const el = $('font-slider');
   const pct = ((35 - 10) / (50 - 10)) * 100;
-  el.style.background =
-    `linear-gradient(to right, var(--red) ${pct}%, var(--border) ${pct}%)`;
+  el.style.background = `linear-gradient(to right, var(--red) ${pct}%, var(--border) ${pct}%)`;
 }());
 
-/* ── Data ───────────────────────────────────────────────────── */
+/* ── Data ── */
 function getData() {
   return {
     product  : val('f-product'),
@@ -552,15 +314,12 @@ function getData() {
   };
 }
 
-/* ── Live preview ───────────────────────────────────────────── */
+/* ── Live preview ── */
 function liveUpdate() {
   const d = getData();
-
-  /* Product name: always set font-size inline so print can scale it */
   const prodEl = $('prev-product');
   prodEl.textContent    = d.product;
   prodEl.style.fontSize = productFontPx + 'px';
-
   $('prev-price').textContent    = d.price;
   $('prev-year').textContent     = d.year;
   $('prev-month').textContent    = d.month;
@@ -568,21 +327,26 @@ function liveUpdate() {
   $('prev-duration').textContent = d.duration;
 }
 
-/* ── Stepper ────────────────────────────────────────────────── */
+/* ── Stepper ── */
 function adj(delta) {
-  copies = Math.max(1, Math.min(48, copies + delta));
+  const cfg = LAYOUTS[activeLayout];
+  copies = Math.max(cfg.minCopies, Math.min(cfg.maxCopies, copies + delta));
+  updateStepperUI();
+}
+function updateStepperUI() {
+  const cfg    = LAYOUTS[activeLayout];
+  const rows   = Math.ceil(copies / cfg.cols);
+  const sheets = Math.ceil(copies / cfg.perPage);
   $('copies-display').textContent = copies;
-  $('footer-n').textContent = copies;
-  $('footer-s').textContent = copies > 1 ? 's' : '';
-
-  const sheets = Math.ceil(copies / 12);
+  $('footer-n').textContent       = copies;
+  $('footer-s').textContent       = copies !== 1 ? 's' : '';
   $('layout-note-text').textContent =
-    `${copies} ticket${copies > 1 ? 's' : ''} → ` +
-    `${Math.ceil(copies / 2)} row${Math.ceil(copies / 2) > 1 ? 's' : ''} — ` +
-    `${sheets} A4 sheet${sheets > 1 ? 's' : ''} (12 per sheet)`;
+    `${copies} ticket${copies !== 1 ? 's' : ''} — ` +
+    `${rows} row${rows !== 1 ? 's' : ''} of ${cfg.cols} — ` +
+    `${sheets} A4 sheet${sheets !== 1 ? 's' : ''} (${cfg.perPage} per sheet)`;
 }
 
-/* ── Today ──────────────────────────────────────────────────── */
+/* ── Today ── */
 function setToday() {
   const n = new Date();
   $('f-day').value   = n.getDate();
@@ -591,33 +355,35 @@ function setToday() {
   liveUpdate();
 }
 
-/* ── Clear ──────────────────────────────────────────────────── */
+/* ── Clear ── */
 function clearAll() {
-  ['f-product', 'f-price', 'f-day', 'f-month', 'f-year', 'f-duration']
-    .forEach(id => { $( id ).value = ''; });
+  ['f-product','f-price','f-day','f-month','f-year','f-duration']
+    .forEach(id => { $(id).value = ''; });
   liveUpdate();
 }
 
-/* ── HTML escape ────────────────────────────────────────────── */
+/* ── HTML escape ── */
 function esc(s) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 
-/* ── Build one print ticket ─────────────────────────────────────
-   The product name font-size is set inline using a value that is
-   already scaled for the 95mm print wrapper, so @media print has
-   nothing to override — the size is exactly proportional to the
-   slider value the client chose on screen.
-─────────────────────────────────────────────────────────────── */
+/* ── Build one print ticket ──
+   - ov-product font-size always set inline, scaled by layout's printScale.
+   - Standard layout: ov-price also scaled inline (original behaviour).
+   - Compact layout:  ov-price handled by CSS (4.5mm).
+*/
 function buildPrintTicket(d) {
-  const printFontPx = (productFontPx * PRINT_SCALE).toFixed(2);
+  const cfg         = LAYOUTS[activeLayout];
+  const printFontPx = (productFontPx * cfg.printScale).toFixed(2);
+  const priceStyle  = activeLayout === 'standard'
+    ? `style="font-size:${(26 * cfg.printScale).toFixed(2)}px"` : '';
 
   const wrap = document.createElement('div');
   wrap.className = 'print-ticket-wrap';
   wrap.innerHTML = `
-    <img class="ticket-bg" src="Price_Ticket.jpg" alt="Preview Price Ticket"/>
+    <img class="ticket-bg" src="Price_Ticket.jpg" alt="Price Ticket"/>
     <span class="ov ov-product"  style="font-size:${printFontPx}px">${esc(d.product)}</span>
-    <span class="ov ov-price">${esc(d.price)}</span>
+    <span class="ov ov-price" ${priceStyle}>${esc(d.price)}</span>
     <span class="ov ov-year">${esc(d.year)}</span>
     <span class="ov ov-month">${esc(d.month)}</span>
     <span class="ov ov-date">${esc(d.day)}</span>
@@ -626,19 +392,18 @@ function buildPrintTicket(d) {
   return wrap;
 }
 
-/* ── Print ──────────────────────────────────────────────────── */
+/* ── Print ── */
 function doPrint() {
   const d    = getData();
   const grid = $('print-grid');
   grid.innerHTML = '';
-  for (let i = 0; i < copies; i++) {
-    grid.appendChild(buildPrintTicket(d));
-  }
+  for (let i = 0; i < copies; i++) grid.appendChild(buildPrintTicket(d));
   setTimeout(() => window.print(), 350);
 }
 
-/* ── Init ───────────────────────────────────────────────────── */
+/* ── Init ── */
 liveUpdate();
+updateStepperUI();
 </script>
 </body>
 </html>
